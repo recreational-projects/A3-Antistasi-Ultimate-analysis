@@ -56,6 +56,14 @@ _COLUMN_CONFIG_DATA: dict[str, Any] = {
         "display_heading": "Total<br>War Level<br>points[^2]<br>ratio<br>",
         "text_align": "RIGHT",
     },
+    "land_area": {
+        "display_heading": "Land area km^2",
+        "text_align": "RIGHT",
+    },
+    "war_level_points_density": {
+        "display_heading": "War Level points / km^2",
+        "text_align": "RIGHT",
+    },
 }
 
 
@@ -120,6 +128,10 @@ def _table_row(
             value = _map_name_display_value(mission.map)
         elif col == "war_level_points_ratio_dynamic":
             value = _war_level_points_ratio_display_value(mission, max_war_level_points)
+        elif col == "land_area":
+            value = _land_area_display_value(mission)
+        elif col == "war_level_points_density":
+            value = _war_level_points_density_display_value(mission)
         else:
             value = _markdown_handle_missing_value(getattr(mission, col))
 
@@ -141,6 +153,18 @@ def _war_level_points_ratio_display_value(
 ) -> str:
     ratio = mission.war_level_points_ratio(max_war_level_points)
     return f"{ratio:.2f}" if ratio is not None else ""
+
+
+def _land_area_display_value(mission: Mission) -> str:
+    return f"{mission.map.land_area:.0f}" if mission.map.land_area is not None else ""
+
+
+def _war_level_points_density_display_value(mission: Mission) -> str:
+    return (
+        f"{mission.war_level_points_density:.2f}"
+        if mission.war_level_points_density is not None
+        else ""
+    )
 
 
 def _markdown_handle_missing_value(val: int | str | None) -> str:

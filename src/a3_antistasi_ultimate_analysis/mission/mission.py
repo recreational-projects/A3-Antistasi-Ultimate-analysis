@@ -212,9 +212,17 @@ class Mission:
 
         return ratio
 
+    @property
+    def war_level_points_density(self) -> float | None:
+        """War level points / land area."""
+        if not self.war_level_points or not self.map.land_area:
+            return None
+
+        return self.war_level_points / self.map.land_area
+
     @classmethod
     def from_data(
-        cls, *, mission_dir: Path, map_index: MappingNode, metadata_file: Path
+        cls, *, mission_dir: Path, map_index: MappingNode, grad_meh_dir: Path
     ) -> Mission | None:
         """
         Return instance from AU mission data and reference map index.
@@ -227,7 +235,9 @@ class Mission:
 
         try:
             map_ = Map.from_data(
-                map_name=map_name, map_index=map_index, metadata_file=metadata_file
+                map_name=map_name,
+                map_index=map_index,
+                grad_meh_dir=grad_meh_dir,
             )
         except ValueError:
             err_msg = f"Couldn't create `Map` instance for '{map_name}'."

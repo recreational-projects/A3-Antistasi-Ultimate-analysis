@@ -47,7 +47,7 @@ def analyse_mission(
     mission = Mission.from_data(
         mission_dir=mission_dir,
         map_index=MAP_INDEX,
-        metadata_file=grad_meh_dir / "meta.json",
+        grad_meh_dir=grad_meh_dir,
     )
     if mission is None:
         return None
