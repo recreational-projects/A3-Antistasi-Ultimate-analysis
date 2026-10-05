@@ -11,7 +11,7 @@ import attrs
 
 from .mission.mission import Mission
 from .mission.utils import pretty_iterable_of_str
-from .output_processing.data_table import markdown_table
+from .output_processing.data_table import mission_table_md
 from .output_processing.docs_includes import INTRO_MARKDOWN, OUTRO_MARKDOWN
 from .static_data.map_index import MAP_INDEX
 from .utils import (
@@ -23,7 +23,7 @@ from .utils import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Sized
+    from collections.abc import Iterable, Sized
 
 _OPTIONAL_FIELDS = {"disabled_towns", "waterports", "land_area"}
 """`Mission` fields that may be `None` without raising error."""
@@ -45,10 +45,11 @@ def main() -> None:
     missions = _missions_from_json(DATA_DIRPATH)
     markdown_content = [
         INTRO_MARKDOWN,
-        _markdown_total_missions(missions),
-        markdown_table(missions),
+        _total_missions_md(missions),
+        mission_table_md(missions),
         OUTRO_MARKDOWN,
-        _markdown_project_version(project_version_),
+        _project_version_md(project_version_),
+        _map_authors_md(missions),
     ]
     LOGGER.info("Generated Markdown.")
 
@@ -58,11 +59,6 @@ def main() -> None:
 
     log_msg = f"Markdown saved to {doc_filepath}."
     LOGGER.info(log_msg)
-
-
-def _project_version() -> str:
-    """Get project version."""
-    return importlib.metadata.version("a3-antistasi-ultimate-analysis")
 
 
 def _missions_from_json(path: Path) -> list[Mission]:
@@ -99,14 +95,31 @@ def _missions_from_json(path: Path) -> list[Mission]:
     return sorted(missions, key=attrgetter("map_name"))
 
 
-def _markdown_total_missions(missions: Sized) -> str:
+def _project_version() -> str:
+    """Get project version."""
+    return importlib.metadata.version("a3-antistasi-ultimate-analysis")
+
+
+def _total_missions_md(missions: Sized) -> str:
     """Create Markdown total missions line."""
     return f"- {len(missions)} maps total, including season variants\n"
 
 
-def _markdown_project_version(v: str) -> str:
+def _project_version_md(v: str) -> str:
     """Create Markdown project version line."""
-    return f"\n- Version {v}\n"
+    return f"\n- Version {v}\n\n"
+
+
+def _map_authors_md(missions: Iterable[Mission]) -> str:
+    texts = []
+    for mission in sorted(missions, key=attrgetter("map.display_name")):
+        map_name = mission.map.display_name or mission.map_name
+        map_display_name = map_name.replace(" ", "&nbsp;")
+        author = mission.map.author or "UNKNOWN AUTHOR"
+        author_display_name = author.replace(" ", "&nbsp;")
+        texts.append(f"***{map_display_name}***:&nbsp;{author_display_name}")
+
+    return f"## Map authors\n\n {'. '.join(texts)} \n"
 
 
 if __name__ == "__main__":
