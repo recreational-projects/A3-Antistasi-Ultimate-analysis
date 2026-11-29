@@ -27,7 +27,7 @@ dev = [
     "mkdocs-material>=9.8.1",
     "pyrefly>=1.4.1",
     "pytest==9.2.0",
-    "ruff==0.17.5",
+    "ruff==0.17.6",
 ]
 
 [tool.mypy]
