@@ -1,1 +1,1 @@
-"""Module for analysing AU missions."""
+"""AU mission analysis."""
