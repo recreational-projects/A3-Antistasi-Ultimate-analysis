@@ -1,7 +1,5 @@
 """WIP."""
 
-from pathlib import Path
-
 from a3_antistasi_ultimate_analysis.factions.faction import (
     Faction,
     is_rebels_file,
@@ -10,7 +8,7 @@ from a3_antistasi_ultimate_analysis.factions.faction import (
 )
 from a3_antistasi_ultimate_analysis.utils import AU_SOURCE_DIRPATH
 
-_TEMPLATES_PATH = Path("..") / AU_SOURCE_DIRPATH / "A3A/addons/core/Templates/Templates"
+_TEMPLATES_PATH = AU_SOURCE_DIRPATH / "A3A/addons/core/Templates/Templates"
 
 
 def main() -> None:

@@ -71,6 +71,14 @@ in `docs/`.
 uv run mkdocs serve
 ```
 
+## Supplementary scripts
+
+### Extract Rebels and Rivals faction information
+
+```shell
+uv run src/extract_factions.py
+```
+
 ## License
 
 `src/a3_antistasi_ultimate_analysis` contains data derived from Antistasi Ultimate assets and from 
