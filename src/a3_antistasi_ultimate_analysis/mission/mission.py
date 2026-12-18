@@ -344,18 +344,18 @@ class Mission:
             LOGGER.warning(log_msg)
 
         else:
-            for field in in_game_lookup:
-                field_value = getattr(self, field)
-                reference_value = in_game_lookup.get(field)
+            for field_ in in_game_lookup:
+                field_value = getattr(self, field_)
+                reference_value = in_game_lookup.get(field_)
                 if field_value != reference_value:
                     log_msg = (
                         f"'{self.map_name}': military zone verification issue: "
-                        f"{field}': {field_value} != reference value: "
+                        f"{field_}': {field_value} != reference value: "
                         f"{reference_value}."
                     )
                     LOGGER.error(log_msg)
                 else:
-                    log_msg = f"'{self.map_name}': `{field}` matches in-game data."
+                    log_msg = f"'{self.map_name}': `{field_}` matches in-game data."
                     LOGGER.debug(log_msg)
 
 

@@ -82,7 +82,7 @@ def _get_populations(class_scope: ClassScope) -> list[tuple[str, int]]:
     """
     tokens = _field_array_lookup(field_name="population", class_scope=class_scope)
     values = _filter_tokens(tokens)
-    return [(str(pair[0]), int(pair[1])) for pair in batched(values, 2, strict=True)]
+    return [(pair[0], int(pair[1])) for pair in batched(values, 2, strict=True)]
 
 
 def _get_disabled_town_names(class_scope: ClassScope) -> list[str]:
