@@ -37,7 +37,8 @@ def _load_config(path: Path) -> dict[str, str]:
 _BASE_PATH = Path(__file__).resolve().parent.parent.parent
 _CONFIG = _load_config(_BASE_PATH / "config.toml")
 
-AU_MAPS_DIRPATH = Path(_CONFIG["AU_SOURCE_DIR_RELATIVE"]) / "A3A/addons/maps"
+AU_SOURCE_DIRPATH = Path(_CONFIG["AU_SOURCE_DIR_RELATIVE"])
+AU_MAPS_DIRPATH = Path(AU_SOURCE_DIRPATH) / "A3A/addons/maps"
 GRAD_MEH_DIRPATH = Path(_CONFIG["GRAD_MEH_DATA_DIR_RELATIVE"])
 DATA_DIRPATH = Path(_CONFIG["INTERMEDIATE_DATA_DIR_RELATIVE"])
 DOC_DIRPATH = Path(_CONFIG["MARKDOWN_OUTPUT_DIR_RELATIVE"])
