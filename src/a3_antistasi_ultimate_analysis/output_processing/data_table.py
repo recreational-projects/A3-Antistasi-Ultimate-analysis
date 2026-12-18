@@ -92,7 +92,7 @@ def markdown_table(missions: Iterable[Mission]) -> str:
 
 def _table_header(column_configs: dict[str, _ColumnConfig]) -> str:
     th_values = [
-        getattr(config, "display_heading", col)
+        str(getattr(config, "display_heading", col))
         for col, config in column_configs.items()
     ]
     thead = f"\n| {' <br>| '.join(th_values)} |\n"
