@@ -11,6 +11,7 @@ dependencies = [
     "cattrs>=26.2.1",  # CalVer
     "cxxheaderparser>=2.2.0",
     "msgspec>=0.22.0",
+    "pyparsing>=3.3.3",
     "rich>=14.3.2",
 ]
 
@@ -60,6 +61,7 @@ ignore = [
     "D212",    # multi-line-summary-first-line
     # Other:
     "CPY001",  # missing-copyright-notice
+    "T201",  # print
 ]
 # Allow applying these 'unsafe' fixes without the `--unsafe-fixes` flag:
 extend-safe-fixes = [
