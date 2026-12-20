@@ -35,7 +35,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "arma3-offline-map-lib", git = "https://github.com/recreational-projects/arma3-offline-map-lib.git?tag=v0.16.0" },
+    { name = "arma3-offline-map-lib", git = "https://github.com/recreational-projects/arma3-offline-map-lib.git?tag=v0.16.0.post0" },
     { name = "armaclass", specifier = ">=0.2.2" },
     { name = "attrs", specifier = ">=25.4.0" },
     { name = "cattrs", specifier = ">=26.2.1" },
@@ -56,7 +56,7 @@ dev = [
 [[package]]
 name = "arma3-offline-map-lib"
 version = "0.16.0"
-source = { git = "https://github.com/recreational-projects/arma3-offline-map-lib.git?tag=v0.16.0#bce10fc8f570a9d29dfca18542409b1b3a4003a4" }
+source = { git = "https://github.com/recreational-projects/arma3-offline-map-lib.git?tag=v0.16.0.post0#c50f69b300ca14a20de745bd1c6ac9f831ad058d" }
 dependencies = [
     { name = "armaclass" },
     { name = "attrs" },
