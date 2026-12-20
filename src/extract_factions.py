@@ -10,6 +10,7 @@ from a3_antistasi_ultimate_analysis.factions.faction import (
     sqf_files_in_dir,
     summarise_factions,
 )
+from a3_antistasi_ultimate_analysis.factions.templates_hpp_parser import FactionData
 from a3_antistasi_ultimate_analysis.utils import AU_SOURCE_DIRPATH
 
 _TEMPLATES_PATH = AU_SOURCE_DIRPATH / "A3A/addons/core/Templates/Templates"
@@ -59,6 +60,8 @@ def main() -> None:
             factions_in_template += 1
 
         logger.info(f"  {factions_in_template} factions from files.")
+        faction_infos = FactionData.from_file(template_dir / "templates.hpp")
+        logger.info(f"  {len(faction_infos)} factions from `templates.hpp`.")
 
     for faction_kind, factions in _FACTION_KINDS.items():
         print("\n".join(summarise_factions(kind=faction_kind, factions=factions)))
