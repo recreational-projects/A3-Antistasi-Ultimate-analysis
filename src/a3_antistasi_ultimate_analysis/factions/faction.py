@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Self
 
-from .parser import get_faction_info
+from .faction_sqf_parser import get_faction_info
 
 if TYPE_CHECKING:
     from collections.abc import Collection
@@ -54,17 +54,29 @@ class Faction:
 
 
 def is_rebels_file(path: Path) -> bool:
-    """Return True if `path` is a Rebels faction SQF file."""
-    return (
-        _is_faction_file(path)
-        and "_Reb_" in path.name
-        and "Vehicle_Attributes" not in path.name
-    )
+    """Return True if `path` is a Rebels faction file."""
+    if "Vehicle_Attributes" in path.name:
+        return False
+
+    split = path.name.split("_")
+    return _is_faction_file(path) and split[1].lower() in {"reb", "fia"}
 
 
 def is_rivals_file(path: Path) -> bool:
-    """Return True if `path` is a Rivals faction SQF file."""
-    return _is_faction_file(path) and "_Riv_" in path.name
+    """Return True if `path` is a Rivals faction file."""
+    split = path.name.split("_")
+    return _is_faction_file(path) and split[1].lower() in {"riv", "sdk"}
+
+
+def is_ai_file(path: Path) -> bool:
+    """Return True if `path` is an AI faction file."""
+    split = path.name.split("_")
+    return _is_faction_file(path) and split[1].lower() in {"ai", "inv", "occ"}
+
+
+def _is_faction_file(path: Path) -> bool:
+    """Return True if `path` is a faction file."""
+    return len(path.name.split("_")) >= 2  # noqa: PLR2004
 
 
 def summarise_factions(*, kind: str, factions: Collection[Faction]) -> list[str]:
@@ -77,5 +89,6 @@ def summarise_factions(*, kind: str, factions: Collection[Faction]) -> list[str]
     return strs
 
 
-def _is_faction_file(path: Path) -> bool:
-    return path.is_file() and path.name.endswith(".sqf")
+def sqf_files_in_dir(path: Path) -> list[Path]:
+    """Return a list of relevant files in `path`."""
+    return [p for p in path.iterdir() if p.is_file() and p.name.endswith(".sqf")]

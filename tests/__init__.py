@@ -1,1 +1,1 @@
-"""WIP."""
+"""Test suite package."""

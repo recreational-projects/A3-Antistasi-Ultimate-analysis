@@ -22,23 +22,23 @@ def get_faction_info(filepath: Path) -> dict[str, Any]:
     with Path.open(filepath, encoding="utf8") as fp:
         data = fp.read()
 
-    log_msg = f"Parsed `{filepath}`."
+    try:
+        result = _parse(str_=data)
+    except ValueError as err:
+        err_msg = f"Failed to parse `{filepath}`."
+        raise ValueError(err_msg) from err
+
+    log_msg = f"Parsed {filepath}."
     LOGGER.info(log_msg)
-    if "Riv" in filepath.stem:
-        return _parse(str_=data, extract_name_leader=True)
 
-    return _parse(str_=data)
+    return result
 
 
-def _parse(*, str_: str, extract_name_leader: bool = False) -> dict[str, Any]:
-    """Parse relevant contents of a `mapInfo.hpp` file."""
+def _parse(*, str_: str) -> dict[str, Any]:
+    """Parse relevant contents of a `*.sqf` file."""
     parse_result = _KEY_VALUE_PAIR.search_string(str_)
     if not parse_result:
         err_msg = f"Failed to parse `{str_}`."
         raise ValueError(err_msg)
 
-    result = {"name": parse_result[0][1]}
-    if extract_name_leader:
-        result["nameLeader"] = parse_result[1][1]
-
-    return result
+    return {pr[0]: pr[1] for pr in parse_result}
