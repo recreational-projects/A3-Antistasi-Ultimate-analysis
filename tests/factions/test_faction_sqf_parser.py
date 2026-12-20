@@ -1,6 +1,6 @@
-"""Test parsing a mission's `mapInfo.hpp` file."""
+"""Test parsing a faction's `*.sqf` file."""
 
-from a3_antistasi_ultimate_analysis.factions.parser import _parse
+from a3_antistasi_ultimate_analysis.factions.faction_sqf_parser import _parse
 
 # Cut down/edited version of `.../Vanilla/Vanilla_Riv_Remnants.sqf`
 RIVALS_SQF = r"""
@@ -34,7 +34,7 @@ def test_parse() -> None:
     """WIP."""
     # arrange
     # act
-    parse_result = _parse(str_=RIVALS_SQF, extract_name_leader=True)
+    parse_result = _parse(str_=RIVALS_SQF)
     # assert
     assert parse_result["name"] == "Remnants"
     assert parse_result["nameLeader"] == "Georgious Akhanteros"
