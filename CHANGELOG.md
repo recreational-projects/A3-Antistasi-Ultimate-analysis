@@ -31,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - indirect dependencies: upgrade certifi, pillow to latest
   - add dependency cooldown
   - upgrade uv_build to 0.13.x
-- CI: 
+- CI:
   - add Windows
   - replace mypy with pyrefly for type checking
   - upgrade GitHub Action dependencies
@@ -48,7 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Docs: README.md update
-- Build: 
+- Build:
   - dependencies:
     - upgrade arma3-offline-map-lib to 0.12.0, cattrs, cxxheaderparser, msgspec to latest
     - remove redundant matplotlib, pillow
@@ -104,7 +104,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- 'Path not found' error always showed `AU_MAPS_DIRPATH` path instead of the actual path  
+- 'Path not found' error always showed `AU_MAPS_DIRPATH` path instead of the actual path
 
 
 ## [1.1.0] - 2026-03-26
@@ -114,7 +114,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Update for AU v11.9.7, which adds Drakovac, Green Sea 2023
 - New `scripts/analyse_mission.py`: analyse a single mission
 - Improve path handling
-- Improve handling of new missions in AU source and excluded missions 
+- Improve handling of new missions in AU source and excluded missions
 - 2D positions extracted for military zone markers; not yet used in output
 - `scripts/analyse_missions.py`: analyse missions in natural sort order
 
@@ -142,7 +142,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- `scripts/analyse_missions.py`: logging/error raising when no missions found 
+- `scripts/analyse_missions.py`: logging/error raising when no missions found
 
 
 ## [0.14.0] - 2026-02-08
@@ -238,7 +238,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - All remaining towns counts except Sefrou-Ramal, derived from grad_meh
-  locations extracts 
+  locations extracts
 - Sort by War Level points initially
 
 
