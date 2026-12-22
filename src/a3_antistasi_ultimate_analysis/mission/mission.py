@@ -14,6 +14,7 @@ from attrs import define, field
 from attrs.validators import deep_iterable, deep_mapping, instance_of
 from cattrs import ClassValidationError, structure, unstructure
 
+from .map import Map
 from .mapinfo_hpp_parser import MapInfoHppData
 from .utils import map_name_from_mission_dir_path, pretty_iterable_of_str
 
@@ -40,35 +41,15 @@ _MARKER_PREFIXES = {
 class Mission:
     """Information about a mission."""
 
-    map_name: str = field(
-        validator=instance_of(str),
-    )
+    map_name: str = field(validator=instance_of(str))
     """
     Derived from directory name and normalised to lower case.
 
     Assumed unique; used as primary key."""
-
-    map_display_name: str | None = field(
-        validator=instance_of(str | None),
-    )
-    """
-    Full name of map, generally as it appears in Steam app/workshop titles/text.
-
-    From static reference data. `None` if not available."""
-
-    map_url: str | None = field(
-        validator=instance_of(str | None),
-    )
-    """
-    URL at which the map can be downloaded.
-
-    From static reference data. `None` if not available."""
-
-    climate: str = field(
-        validator=instance_of(str),
-    )
+    map: Map
+    """Information about the mission's map."""
+    climate: str = field(validator=instance_of(str))
     """From mission's `mapinfo.hpp`."""
-
     towns: Mapping[str, int | None] = field(
         factory=Mapping,
         validator=deep_mapping(
@@ -84,7 +65,6 @@ class Mission:
     Otherwise, town names will be derived from grad-meh data if available, but this
     won't include population values, which will be set to `None`.
     """
-
     disabled_towns: list[str] = field(
         factory=list,
         validator=deep_iterable(member_validator=instance_of(str)),
@@ -93,7 +73,6 @@ class Mission:
 
     Derived from `disabledTowns` array in AU's `mapinfo.hpp`.
     NB: not necessarily relevant to the map!"""
-
     airports: list[Marker] = field(factory=list)
     """Airport markers from mission's `mission.sqm`."""
     factories: list[Marker] = field(factory=list)
@@ -234,7 +213,9 @@ class Mission:
         return ratio
 
     @classmethod
-    def from_data(cls, *, mission_dir: Path, map_index: MappingNode) -> Mission | None:
+    def from_data(
+        cls, *, mission_dir: Path, map_index: MappingNode, metadata_file: Path
+    ) -> Mission | None:
         """
         Return instance from AU mission data and reference map index.
 
@@ -244,23 +225,16 @@ class Mission:
         log_msg = f"{40 * '-'}\n'{map_name}': starting import."
         LOGGER.info(log_msg)
 
-        if map_name not in map_index:
-            log_msg = f"'{map_name}': map index issue: key '{map_name}' not found."
-            LOGGER.error(log_msg)
+        try:
+            map_ = Map.from_data(
+                map_name=map_name, map_index=map_index, metadata_file=metadata_file
+            )
+        except ValueError:
+            err_msg = f"Couldn't create `Map` instance for '{map_name}'."
+            LOGGER.exception(err_msg)
             return None
 
-        map_lookup = map_index[map_name]
-        map_display_name = map_lookup.get("display_name")
-        map_url = map_lookup.get("url")
-        if not map_display_name:
-            log_msg = f"'{map_name}': map index issue: no `map_display_name`."
-            LOGGER.error(log_msg)
-
-        if not map_url:
-            log_msg = f"'{map_name}': map index issue: no `map_url`."
-            LOGGER.error(log_msg)
-
-        parsed_map_info = MapInfoHppData.from_file(mission_dir / "mapInfo.hpp")
+        mission_map_info = MapInfoHppData.from_file(mission_dir / "mapInfo.hpp")
         sqm_filepath = mission_dir / "mission.sqm"
         try:
             mission_sqm = MissionSqm.from_file(sqm_filepath)
@@ -276,25 +250,27 @@ class Mission:
         log_msg = f"'{map_name}': parsed AU source data."
         LOGGER.info(log_msg)
 
-        towns = _towns_from_map_info(parsed_map_info, map_name)
+        towns = _towns_from_map_info(mission_map_info, map_name)
         markers = _markers_by_prefix(mission_sqm.markers)
-        if markers["nato_carrier"]:
-            blufor_support_corridor_marker = markers["nato_carrier"][0]
-        elif markers["respawn_west"]:  # handles 'abramia' special case
+        if markers["respawn_west"]:  # handles 'abramia' special case
             blufor_support_corridor_marker = markers["respawn_west"][0]
             log_msg = f"'{map_name}': BLUFOR support corridor marker is 'respawn_west'."
             LOGGER.warning(log_msg)
+        elif markers["nato_carrier"]:
+            blufor_support_corridor_marker = markers["nato_carrier"][0]
         else:
             err_msg = f"'{map_name}': BLUFOR support corridor marker not found."
             raise ValueError(err_msg)
 
+        log_msg = f"'{map_name}': parsed AU source data."
+        LOGGER.info(log_msg)
+
         return cls(
             map_name=map_name,
-            map_display_name=map_display_name,
-            map_url=map_url,
-            climate=parsed_map_info.climate,
+            map=map_,
+            climate=mission_map_info.climate,
             towns=towns,
-            disabled_towns=parsed_map_info.disabled_town_names,
+            disabled_towns=mission_map_info.disabled_town_names,
             airports=markers[_MARKER_PREFIXES["airports"]],
             bases=markers[_MARKER_PREFIXES["bases"]],
             waterports=markers[_MARKER_PREFIXES["waterports"]],
