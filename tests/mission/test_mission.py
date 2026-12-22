@@ -8,8 +8,11 @@ from a3_antistasi_ultimate_analysis.mission.mission import Mission
 
 INTERMEDIATE_DATA_JSON = """{
     "map_name": "stratis",
-    "map_display_name": "Stratis",
-    "map_url": "https://store.steampowered.com/app/107410",
+    "map": {
+        "display_name": "Altis",
+        "url": "https://store.steampowered.com/app/107410",
+        "author": "Bohemia Interactive"
+    },
     "climate": "arid",
     "towns": {
         "Camp Tempest": null,

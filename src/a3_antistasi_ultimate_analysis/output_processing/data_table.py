@@ -10,6 +10,7 @@ from attrs.validators import in_
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
+    from a3_antistasi_ultimate_analysis.mission.map import Map
     from a3_antistasi_ultimate_analysis.mission.mission import Mission
 
 _COLUMN_CONFIG_DATA: dict[str, Any] = {
@@ -116,30 +117,30 @@ def _table_row(
     tr = ""
     for col in column_configs:
         if col == "map_name":
-            td_value = _map_name_cell_value(mission)
+            value = _map_name_display_value(mission.map)
         elif col == "war_level_points_ratio_dynamic":
-            td_value = _war_level_points_ratio_cell_value(mission, max_war_level_points)
+            value = _war_level_points_ratio_display_value(mission, max_war_level_points)
         else:
-            td_value = _markdown_handle_missing_value(getattr(mission, col))
+            value = _markdown_handle_missing_value(getattr(mission, col))
 
-        tr += f"| {td_value} "
+        tr += f"| {value} "
 
     tr += "|\n"
     return tr
 
 
-def _map_name_cell_value(mission: Mission) -> str:
-    if mission.map_url:
-        return f"[{mission.map_display_name}]({mission.map_url})"
+def _map_name_display_value(map_: Map) -> str:
+    if map_.url:
+        return f"[{map_.display_name}]({map_.url})"
 
-    return f"{mission.map_display_name}"
+    return f"{map_.display_name}"
 
 
-def _war_level_points_ratio_cell_value(
+def _war_level_points_ratio_display_value(
     mission: Mission, max_war_level_points: int
 ) -> str:
     ratio = mission.war_level_points_ratio(max_war_level_points)
-    return f"{ratio:.2f}" if ratio else ""
+    return f"{ratio:.2f}" if ratio is not None else ""
 
 
 def _markdown_handle_missing_value(val: int | str | None) -> str:
