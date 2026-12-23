@@ -1,4 +1,4 @@
-"""Parse a mission's `mapInfo.hpp` file with `cxxheaderparser`."""
+"""Implements `MapInfoHppData`."""
 
 from __future__ import annotations
 
