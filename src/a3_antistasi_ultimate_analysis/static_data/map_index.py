@@ -1,10 +1,4 @@
-"""
-Information about maps.
-
-Manually compiled.
-
-This should have an entry for every Antistasi Utimate mission.
-"""
+"""Implements `MAP_INDEX`."""
 
 from typing import TYPE_CHECKING
 
@@ -300,3 +294,8 @@ MAP_INDEX: dict[str, Mapping[str, str | bool]] = {
         "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2950257727",
     },
 }
+"""Information about maps.
+
+Manually compiled.
+
+This should have an entry for every Antistasi Utimate mission."""

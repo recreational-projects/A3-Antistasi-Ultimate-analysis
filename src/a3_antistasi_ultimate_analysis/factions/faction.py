@@ -1,4 +1,4 @@
-"""Implements Rebel/Rival Faction."""
+"""Implements `Faction`."""
 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Self

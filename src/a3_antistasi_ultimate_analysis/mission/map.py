@@ -1,4 +1,4 @@
-"""`Map` class."""
+"""Implements `Map`."""
 
 from __future__ import annotations
 

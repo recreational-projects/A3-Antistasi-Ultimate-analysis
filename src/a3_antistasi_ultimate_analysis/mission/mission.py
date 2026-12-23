@@ -1,4 +1,4 @@
-"""`Mission` class."""
+"""Implements `Mission`."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from attrs.validators import deep_iterable, deep_mapping, instance_of
 from cattrs import ClassValidationError, structure, unstructure
 
 from .map import Map
-from .mapinfo_hpp_parser import MapInfoHppData
+from .mapinfo_hpp_data import MapInfoHppData
 from .utils import map_name_from_mission_dir_path, pretty_iterable_of_str
 
 if TYPE_CHECKING:
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 LOGGER = logging.getLogger(__name__)
 
-_MARKER_PREFIXES = {
+_MARKER_KIND_PREFIXES = {
     # Case-insensitive. Values are used to filter markers of interest.
     "airports": "airport",
     "factories": "factory",
@@ -251,7 +251,7 @@ class Mission:
         LOGGER.info(log_msg)
 
         towns = _towns_from_map_info(mission_map_info, map_name)
-        markers = _markers_by_prefix(mission_sqm.markers)
+        markers = markers_by_prefix(mission_sqm.markers)
         if markers["respawn_west"]:  # handles 'abramia' special case
             blufor_support_corridor_marker = markers["respawn_west"][0]
             log_msg = f"'{map_name}': BLUFOR support corridor marker is 'respawn_west'."
@@ -271,15 +271,15 @@ class Mission:
             climate=mission_map_info.climate,
             towns=towns,
             disabled_towns=mission_map_info.disabled_town_names,
-            airports=markers[_MARKER_PREFIXES["airports"]],
-            bases=markers[_MARKER_PREFIXES["bases"]],
-            waterports=markers[_MARKER_PREFIXES["waterports"]],
-            outposts=markers[_MARKER_PREFIXES["outposts"]],
-            factories=markers[_MARKER_PREFIXES["factories"]],
-            resources=markers[_MARKER_PREFIXES["resources"]],
+            airports=markers[_MARKER_KIND_PREFIXES["airports"]],
+            bases=markers[_MARKER_KIND_PREFIXES["bases"]],
+            waterports=markers[_MARKER_KIND_PREFIXES["waterports"]],
+            outposts=markers[_MARKER_KIND_PREFIXES["outposts"]],
+            factories=markers[_MARKER_KIND_PREFIXES["factories"]],
+            resources=markers[_MARKER_KIND_PREFIXES["resources"]],
             blufor_support_corridor=blufor_support_corridor_marker,
             redfor_support_corridor=markers[
-                _MARKER_PREFIXES["redfor_support_corridor"]
+                _MARKER_KIND_PREFIXES["redfor_support_corridor"]
             ][0],
         )
 
@@ -335,6 +335,19 @@ class Mission:
                     LOGGER.debug(log_msg)
 
 
+def markers_by_prefix(marker_list: list[Marker]) -> dict[str, list[Marker]]:
+    """Derive `dict` of relevant markers, keyed by prefix."""
+    marker_dict: dict[str, list[Marker]] = {
+        prefix: [] for prefix in _MARKER_KIND_PREFIXES.values()
+    }
+    for marker in marker_list:
+        for prefix, markers in marker_dict.items():
+            if marker.name and marker.name.lower().startswith(prefix):
+                markers.append(marker)
+
+    return marker_dict
+
+
 def _towns_from_map_info(
     map_info: MapInfoHppData, map_name: str
 ) -> Mapping[str, int | None]:
@@ -356,16 +369,3 @@ def _towns_from_map_info(
         LOGGER.warning(log_msg)
 
     return unique_towns
-
-
-def _markers_by_prefix(marker_list: list[Marker]) -> dict[str, list[Marker]]:
-    """Derive `dict` of relevant markers, keyed by prefix."""
-    marker_dict: dict[str, list[Marker]] = {
-        prefix: [] for prefix in _MARKER_PREFIXES.values()
-    }
-    for marker in marker_list:
-        for prefix, markers in marker_dict.items():
-            if marker.name and marker.name.lower().startswith(prefix):
-                markers.append(marker)
-
-    return marker_dict
