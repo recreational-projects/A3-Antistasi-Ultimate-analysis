@@ -12,7 +12,7 @@ exclude-newer-span = "P7D"
 
 [[package]]
 name = "a3-antistasi-ultimate-analysis"
-version = "1.5.1"
+version = "1.6.0"
 source = { editable = "." }
 dependencies = [
     { name = "arma3-offline-map-lib" },
