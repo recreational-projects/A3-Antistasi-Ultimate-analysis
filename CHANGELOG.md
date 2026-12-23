@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
+## [1.6.0] - 2026-12-23
+
+### Added
+
+- `src/extract_factions.py` script to report Rebel and Rival factions from templates
+- CI: prek
+
+### Changed
+
+- Build: dependencies: upgrade arma3-offline-map-lib to 0.16.1, mkdocs-material to 9.8.2
+- CI:
+  - upgrade GitHub Action dependencies
+
+### Fixed
+
+- version in `docs/index.md`
+
+
 ## [1.5.1] - 2026-11-25
 
 ### Fixed
@@ -354,6 +372,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Initial release
 
+[1.6.0]: https://github.com/recreational-projects/A3-Antistasi-Ultimate-analysis/compare/v1.5.1..v1.6.0
 [1.5.1]: https://github.com/recreational-projects/A3-Antistasi-Ultimate-analysis/compare/v1.5.0..v1.5.1
 [1.5.0]: https://github.com/recreational-projects/A3-Antistasi-Ultimate-analysis/compare/v1.4.0..v1.5.0
 [1.4.0]: https://github.com/recreational-projects/A3-Antistasi-Ultimate-analysis/compare/v1.3.0..v1.4.0
