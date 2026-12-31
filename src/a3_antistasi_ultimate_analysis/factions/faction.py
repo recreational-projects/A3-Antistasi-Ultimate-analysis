@@ -1,16 +1,17 @@
 """Implements `Faction`."""
 
-from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Self
+
+from attrs import define
 
 from .faction_sqf_parser import get_faction_info
 
 if TYPE_CHECKING:
     from collections.abc import Collection
-    from pathlib import Path
 
 
-@dataclass(kw_only=True)
+@define(kw_only=True)
 class Faction:
     """Rebel/Rival faction."""
 

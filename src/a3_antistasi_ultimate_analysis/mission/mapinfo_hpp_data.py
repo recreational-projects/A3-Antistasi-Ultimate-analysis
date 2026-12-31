@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
 from itertools import batched
 from typing import TYPE_CHECKING, Self
 
+from attrs import define
 from cxxheaderparser.simple import parse_string
 
 if TYPE_CHECKING:
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 LOGGER = logging.getLogger(__name__)
 
 
-@dataclass(kw_only=True)
+@define(kw_only=True)
 class MapInfoHppData:
     """Data from an AU mission's `mapInfo.hpp` file."""
 
